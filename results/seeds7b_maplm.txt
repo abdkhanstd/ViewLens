@@ -1,0 +1,9 @@
+maplm_BLIND_V                acc 78.63±0.04  ece 1.50  brier 0.3100  aurc 0.0827  params 4110880
+maplm_PROBE_MLP              acc 80.54±0.13  ece 1.92  brier 0.2923  aurc 0.0757  params 1858591
+maplm_STACK                  acc 81.92±0.04  ece 1.21  brier 0.2609  aurc 0.0576  params 4110880
+maplm_STACKC                 acc 82.76±0.14  ece 1.20  brier 0.2463  aurc 0.0517  params 4241952
+maplm_VSR_POOL               acc 83.19±0.13  ece 1.15  brier 0.2415  aurc 0.0496  params 5043020
+maplm_VSR_POOL - maplm_STACKC: +0.42 [-0.04,+0.85] p=0.0720 mcnemar=0.1862
+maplm_VSR_POOL - maplm_PROBE_MLP: +2.65 [+2.02,+3.26] p=0.0005 mcnemar=1.649e-14
+maplm_VSR_POOL - maplm_STACK: +1.27 [+0.77,+1.75] p=0.0005 mcnemar=1.835e-06
+maplm_VSR_POOL - maplm_BLIND_V: +4.55 [+3.85,+5.24] p=0.0005 mcnemar=1.968e-35

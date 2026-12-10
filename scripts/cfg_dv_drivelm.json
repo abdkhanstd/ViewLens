@@ -1,0 +1,32 @@
+[
+{
+"head": "VSR_POOL",
+"seed": 0,
+"drop_view": 0.25,
+"tag": "drivelm_VSR_POOL_DV_s0"
+},
+{
+"head": "VSR_POOL",
+"seed": 1,
+"drop_view": 0.25,
+"tag": "drivelm_VSR_POOL_DV_s1"
+},
+{
+"head": "VSR_POOL",
+"seed": 2,
+"drop_view": 0.25,
+"tag": "drivelm_VSR_POOL_DV_s2"
+},
+{
+"head": "VSR_POOL",
+"seed": 3,
+"drop_view": 0.25,
+"tag": "drivelm_VSR_POOL_DV_s3"
+},
+{
+"head": "VSR_POOL",
+"seed": 4,
+"drop_view": 0.25,
+"tag": "drivelm_VSR_POOL_DV_s4"
+}
+]

@@ -1,0 +1,236 @@
+[
+{
+"head": "VSR_POOL",
+"seed": 0,
+"tag": "drivelm_VSR_POOL_check_s0"
+},
+{
+"head": "VSR_POOL",
+"seed": 0,
+"qv_sel": "27",
+"tag": "drivelm_VSR_POOL_L27_s0"
+},
+{
+"head": "STACKC",
+"seed": 0,
+"qv_sel": "27",
+"tag": "drivelm_STACKC_L27_s0"
+},
+{
+"head": "BLIND_V",
+"seed": 0,
+"tag": "drivelm_BLIND_V_s0"
+},
+{
+"head": "VSR_POOL",
+"seed": 1,
+"qv_sel": "27",
+"tag": "drivelm_VSR_POOL_L27_s1"
+},
+{
+"head": "STACKC",
+"seed": 1,
+"qv_sel": "27",
+"tag": "drivelm_STACKC_L27_s1"
+},
+{
+"head": "BLIND_V",
+"seed": 1,
+"tag": "drivelm_BLIND_V_s1"
+},
+{
+"head": "VSR_POOL",
+"seed": 2,
+"qv_sel": "27",
+"tag": "drivelm_VSR_POOL_L27_s2"
+},
+{
+"head": "STACKC",
+"seed": 2,
+"qv_sel": "27",
+"tag": "drivelm_STACKC_L27_s2"
+},
+{
+"head": "BLIND_V",
+"seed": 2,
+"tag": "drivelm_BLIND_V_s2"
+},
+{
+"head": "PROBE_MLP",
+"seed": 0,
+"q_layer": 27,
+"tag": "drivelm_PROBE_MLP_Q27_s0",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "FLAT",
+"seed": 0,
+"q_layer": 27,
+"tag": "drivelm_FLAT_Q27_s0",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "PROBE_MLP",
+"seed": 1,
+"q_layer": 27,
+"tag": "drivelm_PROBE_MLP_Q27_s1",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "FLAT",
+"seed": 1,
+"q_layer": 27,
+"tag": "drivelm_FLAT_Q27_s1",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "PROBE_MLP",
+"seed": 2,
+"q_layer": 27,
+"tag": "drivelm_PROBE_MLP_Q27_s2",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "FLAT",
+"seed": 2,
+"q_layer": 27,
+"tag": "drivelm_FLAT_Q27_s2",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "PROBE_MLP",
+"seed": 3,
+"q_layer": 27,
+"tag": "drivelm_PROBE_MLP_Q27_s3",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "FLAT",
+"seed": 3,
+"q_layer": 27,
+"tag": "drivelm_FLAT_Q27_s3",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "PROBE_MLP",
+"seed": 4,
+"q_layer": 27,
+"tag": "drivelm_PROBE_MLP_Q27_s4",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "FLAT",
+"seed": 4,
+"q_layer": 27,
+"tag": "drivelm_FLAT_Q27_s4",
+"out": "results/q3b_nus/drivelm"
+},
+{
+"head": "VSR_POOL",
+"seed": 0,
+"train_frac": 0.1,
+"tag": "drivelm_VSR_POOL_f0.1_s0"
+},
+{
+"head": "STACKC",
+"seed": 0,
+"train_frac": 0.1,
+"tag": "drivelm_STACKC_f0.1_s0"
+},
+{
+"head": "FLAT",
+"seed": 0,
+"train_frac": 0.1,
+"tag": "drivelm_FLAT_f0.1_s0"
+},
+{
+"head": "VSR_POOL",
+"seed": 0,
+"train_frac": 0.3,
+"tag": "drivelm_VSR_POOL_f0.3_s0"
+},
+{
+"head": "STACKC",
+"seed": 0,
+"train_frac": 0.3,
+"tag": "drivelm_STACKC_f0.3_s0"
+},
+{
+"head": "FLAT",
+"seed": 0,
+"train_frac": 0.3,
+"tag": "drivelm_FLAT_f0.3_s0"
+},
+{
+"head": "VSR_POOL",
+"seed": 1,
+"train_frac": 0.1,
+"tag": "drivelm_VSR_POOL_f0.1_s1"
+},
+{
+"head": "STACKC",
+"seed": 1,
+"train_frac": 0.1,
+"tag": "drivelm_STACKC_f0.1_s1"
+},
+{
+"head": "FLAT",
+"seed": 1,
+"train_frac": 0.1,
+"tag": "drivelm_FLAT_f0.1_s1"
+},
+{
+"head": "VSR_POOL",
+"seed": 1,
+"train_frac": 0.3,
+"tag": "drivelm_VSR_POOL_f0.3_s1"
+},
+{
+"head": "STACKC",
+"seed": 1,
+"train_frac": 0.3,
+"tag": "drivelm_STACKC_f0.3_s1"
+},
+{
+"head": "FLAT",
+"seed": 1,
+"train_frac": 0.3,
+"tag": "drivelm_FLAT_f0.3_s1"
+},
+{
+"head": "VSR_POOL",
+"seed": 2,
+"train_frac": 0.1,
+"tag": "drivelm_VSR_POOL_f0.1_s2"
+},
+{
+"head": "STACKC",
+"seed": 2,
+"train_frac": 0.1,
+"tag": "drivelm_STACKC_f0.1_s2"
+},
+{
+"head": "FLAT",
+"seed": 2,
+"train_frac": 0.1,
+"tag": "drivelm_FLAT_f0.1_s2"
+},
+{
+"head": "VSR_POOL",
+"seed": 2,
+"train_frac": 0.3,
+"tag": "drivelm_VSR_POOL_f0.3_s2"
+},
+{
+"head": "STACKC",
+"seed": 2,
+"train_frac": 0.3,
+"tag": "drivelm_STACKC_f0.3_s2"
+},
+{
+"head": "FLAT",
+"seed": 2,
+"train_frac": 0.3,
+"tag": "drivelm_FLAT_f0.3_s2"
+}
+]

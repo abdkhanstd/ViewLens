@@ -1,0 +1,9 @@
+nuscenes_qa_BLIND_V          acc 54.32±0.15  ece 1.22  brier 0.5307  aurc 0.2175  params 4110367
+nuscenes_qa_PROBE_MLP        acc 54.32±0.45  ece 1.71  brier 0.5378  aurc 0.2282  params 1858078
+nuscenes_qa_STACK            acc 55.90±0.15  ece 1.77  brier 0.5175  aurc 0.2060  params 4110367
+nuscenes_qa_STACKC           acc 55.76±0.20  ece 1.60  brier 0.5213  aurc 0.2088  params 4241439
+nuscenes_qa_VSR_POOL         acc 55.57±0.14  ece 1.71  brier 0.5167  aurc 0.2053  params 5042250
+nuscenes_qa_VSR_POOL - nuscenes_qa_PROBE_MLP: +1.25 [+0.51,+1.98] p=0.0010 mcnemar=4.464e-05
+nuscenes_qa_VSR_POOL - nuscenes_qa_BLIND_V: +1.25 [+0.39,+2.12] p=0.0080 mcnemar=0.001724
+nuscenes_qa_VSR_POOL - nuscenes_qa_STACK: -0.33 [-0.98,+0.33] p=0.3200 mcnemar=0.1039
+nuscenes_qa_VSR_POOL - nuscenes_qa_STACKC: -0.19 [-0.66,+0.26] p=0.4080 mcnemar=0.08604

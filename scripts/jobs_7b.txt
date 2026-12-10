@@ -1,0 +1,45 @@
+q7b_nus nuscenes_qa VSR_POOL 0 3 nuscenes_qa_VSR_POOL_s0 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa STACKC 0 4 nuscenes_qa_STACKC_s0 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa STACK 0 5 nuscenes_qa_STACK_s0 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa BLIND_V 0 6 nuscenes_qa_BLIND_V_s0 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa PROBE_MLP 0 7 nuscenes_qa_PROBE_MLP_s0
+q7b_nus drivelm VSR_POOL 0 3 drivelm_VSR_POOL_s0 --qv_feat feats/q7b_nus
+q7b_nus drivelm STACKC 0 4 drivelm_STACKC_s0 --qv_feat feats/q7b_nus
+q7b_nus drivelm STACK 0 5 drivelm_STACK_s0 --qv_feat feats/q7b_nus
+q7b_nus drivelm BLIND_V 0 6 drivelm_BLIND_V_s0 --qv_feat feats/q7b_nus
+q7b_nus drivelm PROBE_MLP 0 7 drivelm_PROBE_MLP_s0
+q7b_maplm maplm VSR_POOL 0 3 maplm_VSR_POOL_s0 --qv_feat feats/q7b_maplm
+q7b_maplm maplm STACKC 0 4 maplm_STACKC_s0 --qv_feat feats/q7b_maplm
+q7b_maplm maplm STACK 0 5 maplm_STACK_s0 --qv_feat feats/q7b_maplm
+q7b_maplm maplm BLIND_V 0 6 maplm_BLIND_V_s0 --qv_feat feats/q7b_maplm
+q7b_maplm maplm PROBE_MLP 0 7 maplm_PROBE_MLP_s0
+q7b_nus nuscenes_qa VSR_POOL 1 3 nuscenes_qa_VSR_POOL_s1 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa STACKC 1 4 nuscenes_qa_STACKC_s1 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa STACK 1 5 nuscenes_qa_STACK_s1 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa BLIND_V 1 6 nuscenes_qa_BLIND_V_s1 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa PROBE_MLP 1 7 nuscenes_qa_PROBE_MLP_s1
+q7b_nus drivelm VSR_POOL 1 3 drivelm_VSR_POOL_s1 --qv_feat feats/q7b_nus
+q7b_nus drivelm STACKC 1 4 drivelm_STACKC_s1 --qv_feat feats/q7b_nus
+q7b_nus drivelm STACK 1 5 drivelm_STACK_s1 --qv_feat feats/q7b_nus
+q7b_nus drivelm BLIND_V 1 6 drivelm_BLIND_V_s1 --qv_feat feats/q7b_nus
+q7b_nus drivelm PROBE_MLP 1 7 drivelm_PROBE_MLP_s1
+q7b_maplm maplm VSR_POOL 1 3 maplm_VSR_POOL_s1 --qv_feat feats/q7b_maplm
+q7b_maplm maplm STACKC 1 4 maplm_STACKC_s1 --qv_feat feats/q7b_maplm
+q7b_maplm maplm STACK 1 5 maplm_STACK_s1 --qv_feat feats/q7b_maplm
+q7b_maplm maplm BLIND_V 1 6 maplm_BLIND_V_s1 --qv_feat feats/q7b_maplm
+q7b_maplm maplm PROBE_MLP 1 7 maplm_PROBE_MLP_s1
+q7b_nus nuscenes_qa VSR_POOL 2 3 nuscenes_qa_VSR_POOL_s2 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa STACKC 2 4 nuscenes_qa_STACKC_s2 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa STACK 2 5 nuscenes_qa_STACK_s2 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa BLIND_V 2 6 nuscenes_qa_BLIND_V_s2 --qv_feat feats/q7b_nus
+q7b_nus nuscenes_qa PROBE_MLP 2 7 nuscenes_qa_PROBE_MLP_s2
+q7b_nus drivelm VSR_POOL 2 3 drivelm_VSR_POOL_s2 --qv_feat feats/q7b_nus
+q7b_nus drivelm STACKC 2 4 drivelm_STACKC_s2 --qv_feat feats/q7b_nus
+q7b_nus drivelm STACK 2 5 drivelm_STACK_s2 --qv_feat feats/q7b_nus
+q7b_nus drivelm BLIND_V 2 6 drivelm_BLIND_V_s2 --qv_feat feats/q7b_nus
+q7b_nus drivelm PROBE_MLP 2 7 drivelm_PROBE_MLP_s2
+q7b_maplm maplm VSR_POOL 2 3 maplm_VSR_POOL_s2 --qv_feat feats/q7b_maplm
+q7b_maplm maplm STACKC 2 4 maplm_STACKC_s2 --qv_feat feats/q7b_maplm
+q7b_maplm maplm STACK 2 5 maplm_STACK_s2 --qv_feat feats/q7b_maplm
+q7b_maplm maplm BLIND_V 2 6 maplm_BLIND_V_s2 --qv_feat feats/q7b_maplm
+q7b_maplm maplm PROBE_MLP 2 7 maplm_PROBE_MLP_s2

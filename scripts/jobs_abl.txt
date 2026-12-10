@@ -1,0 +1,96 @@
+q3b_nus nuscenes_qa BLIND_V 0 0 nuscenes_qa_BLIND_V_s0
+q3b_nus drivelm BLIND_V 0 1 drivelm_BLIND_V_s0
+q3b_maplm maplm BLIND_V 0 2 maplm_BLIND_V_s0
+q3b_nus nuscenes_qa BLIND_V 1 0 nuscenes_qa_BLIND_V_s1
+q3b_nus drivelm BLIND_V 1 1 drivelm_BLIND_V_s1
+q3b_maplm maplm BLIND_V 1 2 maplm_BLIND_V_s1
+q3b_nus nuscenes_qa BLIND_V 2 0 nuscenes_qa_BLIND_V_s2
+q3b_nus drivelm BLIND_V 2 1 drivelm_BLIND_V_s2
+q3b_maplm maplm BLIND_V 2 2 maplm_BLIND_V_s2
+q3b_nus nuscenes_qa BLIND_V 3 0 nuscenes_qa_BLIND_V_s3
+q3b_nus drivelm BLIND_V 3 1 drivelm_BLIND_V_s3
+q3b_maplm maplm BLIND_V 3 2 maplm_BLIND_V_s3
+q3b_nus nuscenes_qa BLIND_V 4 0 nuscenes_qa_BLIND_V_s4
+q3b_nus drivelm BLIND_V 4 1 drivelm_BLIND_V_s4
+q3b_maplm maplm BLIND_V 4 2 maplm_BLIND_V_s4
+q3b_nus nuscenes_qa VSR_POOL 0 0 nuscenes_qa_VSR_POOL_L27_s0 --qv_sel 27
+q3b_nus nuscenes_qa STACKC 0 1 nuscenes_qa_STACKC_L27_s0 --qv_sel 27
+q3b_nus nuscenes_qa VSR_POOL 0 2 nuscenes_qa_VSR_POOL_L3_s0 --qv_sel 24,27,30
+q3b_nus nuscenes_qa VSR_POOL 0 0 nuscenes_qa_VSR_POOL_f0.1_s0 --train_frac 0.1
+q3b_nus nuscenes_qa STACKC 0 1 nuscenes_qa_STACKC_f0.1_s0 --train_frac 0.1
+q3b_nus nuscenes_qa FLAT 0 2 nuscenes_qa_FLAT_f0.1_s0 --train_frac 0.1
+q3b_nus nuscenes_qa VSR_POOL 0 0 nuscenes_qa_VSR_POOL_f0.3_s0 --train_frac 0.3
+q3b_nus nuscenes_qa STACKC 0 1 nuscenes_qa_STACKC_f0.3_s0 --train_frac 0.3
+q3b_nus nuscenes_qa FLAT 0 2 nuscenes_qa_FLAT_f0.3_s0 --train_frac 0.3
+q3b_nus drivelm VSR_POOL 0 0 drivelm_VSR_POOL_L27_s0 --qv_sel 27
+q3b_nus drivelm STACKC 0 1 drivelm_STACKC_L27_s0 --qv_sel 27
+q3b_nus drivelm VSR_POOL 0 2 drivelm_VSR_POOL_L3_s0 --qv_sel 24,27,30
+q3b_nus drivelm VSR_POOL 0 0 drivelm_VSR_POOL_f0.1_s0 --train_frac 0.1
+q3b_nus drivelm STACKC 0 1 drivelm_STACKC_f0.1_s0 --train_frac 0.1
+q3b_nus drivelm FLAT 0 2 drivelm_FLAT_f0.1_s0 --train_frac 0.1
+q3b_nus drivelm VSR_POOL 0 0 drivelm_VSR_POOL_f0.3_s0 --train_frac 0.3
+q3b_nus drivelm STACKC 0 1 drivelm_STACKC_f0.3_s0 --train_frac 0.3
+q3b_nus drivelm FLAT 0 2 drivelm_FLAT_f0.3_s0 --train_frac 0.3
+q3b_maplm maplm VSR_POOL 0 0 maplm_VSR_POOL_L27_s0 --qv_sel 27
+q3b_maplm maplm STACKC 0 1 maplm_STACKC_L27_s0 --qv_sel 27
+q3b_maplm maplm VSR_POOL 0 2 maplm_VSR_POOL_L3_s0 --qv_sel 24,27,30
+q3b_maplm maplm VSR_POOL 0 0 maplm_VSR_POOL_f0.1_s0 --train_frac 0.1
+q3b_maplm maplm STACKC 0 1 maplm_STACKC_f0.1_s0 --train_frac 0.1
+q3b_maplm maplm FLAT 0 2 maplm_FLAT_f0.1_s0 --train_frac 0.1
+q3b_maplm maplm VSR_POOL 0 0 maplm_VSR_POOL_f0.3_s0 --train_frac 0.3
+q3b_maplm maplm STACKC 0 1 maplm_STACKC_f0.3_s0 --train_frac 0.3
+q3b_maplm maplm FLAT 0 2 maplm_FLAT_f0.3_s0 --train_frac 0.3
+q3b_nus nuscenes_qa VSR_POOL 1 0 nuscenes_qa_VSR_POOL_L27_s1 --qv_sel 27
+q3b_nus nuscenes_qa STACKC 1 1 nuscenes_qa_STACKC_L27_s1 --qv_sel 27
+q3b_nus nuscenes_qa VSR_POOL 1 2 nuscenes_qa_VSR_POOL_L3_s1 --qv_sel 24,27,30
+q3b_nus nuscenes_qa VSR_POOL 1 0 nuscenes_qa_VSR_POOL_f0.1_s1 --train_frac 0.1
+q3b_nus nuscenes_qa STACKC 1 1 nuscenes_qa_STACKC_f0.1_s1 --train_frac 0.1
+q3b_nus nuscenes_qa FLAT 1 2 nuscenes_qa_FLAT_f0.1_s1 --train_frac 0.1
+q3b_nus nuscenes_qa VSR_POOL 1 0 nuscenes_qa_VSR_POOL_f0.3_s1 --train_frac 0.3
+q3b_nus nuscenes_qa STACKC 1 1 nuscenes_qa_STACKC_f0.3_s1 --train_frac 0.3
+q3b_nus nuscenes_qa FLAT 1 2 nuscenes_qa_FLAT_f0.3_s1 --train_frac 0.3
+q3b_nus drivelm VSR_POOL 1 0 drivelm_VSR_POOL_L27_s1 --qv_sel 27
+q3b_nus drivelm STACKC 1 1 drivelm_STACKC_L27_s1 --qv_sel 27
+q3b_nus drivelm VSR_POOL 1 2 drivelm_VSR_POOL_L3_s1 --qv_sel 24,27,30
+q3b_nus drivelm VSR_POOL 1 0 drivelm_VSR_POOL_f0.1_s1 --train_frac 0.1
+q3b_nus drivelm STACKC 1 1 drivelm_STACKC_f0.1_s1 --train_frac 0.1
+q3b_nus drivelm FLAT 1 2 drivelm_FLAT_f0.1_s1 --train_frac 0.1
+q3b_nus drivelm VSR_POOL 1 0 drivelm_VSR_POOL_f0.3_s1 --train_frac 0.3
+q3b_nus drivelm STACKC 1 1 drivelm_STACKC_f0.3_s1 --train_frac 0.3
+q3b_nus drivelm FLAT 1 2 drivelm_FLAT_f0.3_s1 --train_frac 0.3
+q3b_maplm maplm VSR_POOL 1 0 maplm_VSR_POOL_L27_s1 --qv_sel 27
+q3b_maplm maplm STACKC 1 1 maplm_STACKC_L27_s1 --qv_sel 27
+q3b_maplm maplm VSR_POOL 1 2 maplm_VSR_POOL_L3_s1 --qv_sel 24,27,30
+q3b_maplm maplm VSR_POOL 1 0 maplm_VSR_POOL_f0.1_s1 --train_frac 0.1
+q3b_maplm maplm STACKC 1 1 maplm_STACKC_f0.1_s1 --train_frac 0.1
+q3b_maplm maplm FLAT 1 2 maplm_FLAT_f0.1_s1 --train_frac 0.1
+q3b_maplm maplm VSR_POOL 1 0 maplm_VSR_POOL_f0.3_s1 --train_frac 0.3
+q3b_maplm maplm STACKC 1 1 maplm_STACKC_f0.3_s1 --train_frac 0.3
+q3b_maplm maplm FLAT 1 2 maplm_FLAT_f0.3_s1 --train_frac 0.3
+q3b_nus nuscenes_qa VSR_POOL 2 0 nuscenes_qa_VSR_POOL_L27_s2 --qv_sel 27
+q3b_nus nuscenes_qa STACKC 2 1 nuscenes_qa_STACKC_L27_s2 --qv_sel 27
+q3b_nus nuscenes_qa VSR_POOL 2 2 nuscenes_qa_VSR_POOL_L3_s2 --qv_sel 24,27,30
+q3b_nus nuscenes_qa VSR_POOL 2 0 nuscenes_qa_VSR_POOL_f0.1_s2 --train_frac 0.1
+q3b_nus nuscenes_qa STACKC 2 1 nuscenes_qa_STACKC_f0.1_s2 --train_frac 0.1
+q3b_nus nuscenes_qa FLAT 2 2 nuscenes_qa_FLAT_f0.1_s2 --train_frac 0.1
+q3b_nus nuscenes_qa VSR_POOL 2 0 nuscenes_qa_VSR_POOL_f0.3_s2 --train_frac 0.3
+q3b_nus nuscenes_qa STACKC 2 1 nuscenes_qa_STACKC_f0.3_s2 --train_frac 0.3
+q3b_nus nuscenes_qa FLAT 2 2 nuscenes_qa_FLAT_f0.3_s2 --train_frac 0.3
+q3b_nus drivelm VSR_POOL 2 0 drivelm_VSR_POOL_L27_s2 --qv_sel 27
+q3b_nus drivelm STACKC 2 1 drivelm_STACKC_L27_s2 --qv_sel 27
+q3b_nus drivelm VSR_POOL 2 2 drivelm_VSR_POOL_L3_s2 --qv_sel 24,27,30
+q3b_nus drivelm VSR_POOL 2 0 drivelm_VSR_POOL_f0.1_s2 --train_frac 0.1
+q3b_nus drivelm STACKC 2 1 drivelm_STACKC_f0.1_s2 --train_frac 0.1
+q3b_nus drivelm FLAT 2 2 drivelm_FLAT_f0.1_s2 --train_frac 0.1
+q3b_nus drivelm VSR_POOL 2 0 drivelm_VSR_POOL_f0.3_s2 --train_frac 0.3
+q3b_nus drivelm STACKC 2 1 drivelm_STACKC_f0.3_s2 --train_frac 0.3
+q3b_nus drivelm FLAT 2 2 drivelm_FLAT_f0.3_s2 --train_frac 0.3
+q3b_maplm maplm VSR_POOL 2 0 maplm_VSR_POOL_L27_s2 --qv_sel 27
+q3b_maplm maplm STACKC 2 1 maplm_STACKC_L27_s2 --qv_sel 27
+q3b_maplm maplm VSR_POOL 2 2 maplm_VSR_POOL_L3_s2 --qv_sel 24,27,30
+q3b_maplm maplm VSR_POOL 2 0 maplm_VSR_POOL_f0.1_s2 --train_frac 0.1
+q3b_maplm maplm STACKC 2 1 maplm_STACKC_f0.1_s2 --train_frac 0.1
+q3b_maplm maplm FLAT 2 2 maplm_FLAT_f0.1_s2 --train_frac 0.1
+q3b_maplm maplm VSR_POOL 2 0 maplm_VSR_POOL_f0.3_s2 --train_frac 0.3
+q3b_maplm maplm STACKC 2 1 maplm_STACKC_f0.3_s2 --train_frac 0.3
+q3b_maplm maplm FLAT 2 2 maplm_FLAT_f0.3_s2 --train_frac 0.3

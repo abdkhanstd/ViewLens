@@ -1,0 +1,9 @@
+drivelm_BLIND_V              acc 80.39±0.05  ece 1.27  brier 0.2772  aurc 0.0781  params 4629517
+drivelm_PROBE_MLP            acc 82.07±0.06  ece 0.54  brier 0.2541  aurc 0.0647  params 2112012
+drivelm_STACK                acc 81.73±0.06  ece 0.66  brier 0.2579  aurc 0.0667  params 4629517
+drivelm_STACKC               acc 82.33±0.03  ece 0.59  brier 0.2492  aurc 0.0622  params 4760589
+drivelm_VSR_POOL             acc 83.03±0.02  ece 0.72  brier 0.2383  aurc 0.0563  params 5556774
+drivelm_VSR_POOL - drivelm_BLIND_V: +2.64 [+2.05,+3.19] p=0.0005 mcnemar=1.277e-40
+drivelm_VSR_POOL - drivelm_STACK: +1.29 [+0.90,+1.68] p=0.0005 mcnemar=9.839e-13
+drivelm_VSR_POOL - drivelm_PROBE_MLP: +0.96 [+0.66,+1.27] p=0.0005 mcnemar=1.601e-08
+drivelm_VSR_POOL - drivelm_STACKC: +0.70 [+0.41,+0.99] p=0.0005 mcnemar=2.943e-05

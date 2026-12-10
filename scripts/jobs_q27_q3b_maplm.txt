@@ -1,0 +1,10 @@
+q3b_maplm maplm FLAT 0 0 maplm_FLAT_Q27_s0 --q_layer 27
+q3b_maplm maplm PROBE_MLP 0 0 maplm_PROBE_MLP_Q27_s0 --q_layer 27
+q3b_maplm maplm FLAT 1 1 maplm_FLAT_Q27_s1 --q_layer 27
+q3b_maplm maplm PROBE_MLP 1 1 maplm_PROBE_MLP_Q27_s1 --q_layer 27
+q3b_maplm maplm FLAT 2 2 maplm_FLAT_Q27_s2 --q_layer 27
+q3b_maplm maplm PROBE_MLP 2 2 maplm_PROBE_MLP_Q27_s2 --q_layer 27
+q3b_maplm maplm FLAT 3 0 maplm_FLAT_Q27_s3 --q_layer 27
+q3b_maplm maplm PROBE_MLP 3 0 maplm_PROBE_MLP_Q27_s3 --q_layer 27
+q3b_maplm maplm FLAT 4 1 maplm_FLAT_Q27_s4 --q_layer 27
+q3b_maplm maplm PROBE_MLP 4 1 maplm_PROBE_MLP_Q27_s4 --q_layer 27

@@ -1,0 +1,11 @@
+# trained heads and per-run outputs are published as release archives
+weights/
+results/*/
+# local working files
+__pycache__/
+*.pyc
+feats/
+logs/
+data/
+weights_base/
+venv/

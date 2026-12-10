@@ -1,0 +1,77 @@
+[
+{
+"head": "VSR_POOL",
+"seed": 0,
+"tag": "maplm_VSR_POOL_s0"
+},
+{
+"head": "STACKC",
+"seed": 0,
+"tag": "maplm_STACKC_s0"
+},
+{
+"head": "STACK",
+"seed": 0,
+"tag": "maplm_STACK_s0"
+},
+{
+"head": "BLIND_V",
+"seed": 0,
+"tag": "maplm_BLIND_V_s0"
+},
+{
+"head": "PROBE_MLP",
+"seed": 0,
+"tag": "maplm_PROBE_MLP_s0"
+},
+{
+"head": "VSR_POOL",
+"seed": 1,
+"tag": "maplm_VSR_POOL_s1"
+},
+{
+"head": "STACKC",
+"seed": 1,
+"tag": "maplm_STACKC_s1"
+},
+{
+"head": "STACK",
+"seed": 1,
+"tag": "maplm_STACK_s1"
+},
+{
+"head": "BLIND_V",
+"seed": 1,
+"tag": "maplm_BLIND_V_s1"
+},
+{
+"head": "PROBE_MLP",
+"seed": 1,
+"tag": "maplm_PROBE_MLP_s1"
+},
+{
+"head": "VSR_POOL",
+"seed": 2,
+"tag": "maplm_VSR_POOL_s2"
+},
+{
+"head": "STACKC",
+"seed": 2,
+"tag": "maplm_STACKC_s2"
+},
+{
+"head": "STACK",
+"seed": 2,
+"tag": "maplm_STACK_s2"
+},
+{
+"head": "BLIND_V",
+"seed": 2,
+"tag": "maplm_BLIND_V_s2"
+},
+{
+"head": "PROBE_MLP",
+"seed": 2,
+"tag": "maplm_PROBE_MLP_s2"
+}
+]

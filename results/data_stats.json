@@ -1,0 +1,44 @@
+{
+ "nuscenes_qa": {
+  "n_test": 11309,
+  "yes_share_test": 0.5497248427672956,
+  "n_yes_no_test": 5088,
+  "majority_overall": 0.24732513926960828,
+  "majority_per_type": 0.3574144486692015,
+  "types_test": {
+   "count": 2212,
+   "exist": 3308,
+   "object": 2359,
+   "comparison": 1780,
+   "status": 1650
+  }
+ },
+ "drivelm": {
+  "n_test": 24886,
+  "yes_share_test": 0.40327572865617745,
+  "n_yes_no_test": 23262,
+  "majority_overall": 0.593466205898899,
+  "majority_per_type": 0.7292453588362935,
+  "types_test": {
+   "perception_yn": 8991,
+   "prediction_yn": 10171,
+   "planning_yn": 4100,
+   "behavior_steer": 812,
+   "behavior_speed": 812
+  }
+ },
+ "maplm": {
+  "n_test": 7373,
+  "yes_share_test": null,
+  "n_yes_no_test": 0,
+  "majority_overall": 0.6671639766716397,
+  "majority_per_type": 0.7634612776346128,
+  "types_test": {
+   "SCN": 1497,
+   "QLT": 1497,
+   "INT": 1499,
+   "LAN": 1432,
+   "SPEED": 1448
+  }
+ }
+}
