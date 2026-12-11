@@ -1,13 +1,15 @@
 """Figure of test samples: one test frame per benchmark, drawn at random with a fixed seed, with three questions of
 fixed types, the ground truth and the seed-0 answers of ViewLens and the depth stack with the prior contrast.
 For the DriveLM question that names a position, the camera ViewLens relies on most (largest leave-one-view-out
-drop of the predicted answer, results/attrib) is framed.
+drop of the predicted answer, results/attrib) is framed. Each benchmark sits in a dashed rounded panel, the
+grouping style of the method diagram.
 usage: python src/sample_figure.py <image_root holding data/img> <out_dir>   (run from the code folder)"""
 import json, os, re, sys, textwrap
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
 from PIL import Image
 
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 7, "pdf.fonttype": 42})
@@ -23,6 +25,7 @@ VIEW_NAME = {"CAM_FRONT_LEFT": "Front left", "CAM_FRONT": "Front", "CAM_FRONT_RI
 POS = re.compile(r"to the (front left|front right|back left|back right|front|back) of the ego car")
 OBJ = re.compile(r"<(c\d+),(CAM_[A-Z_]+),([\d.]+),([\d.]+)>")
 BLUE, WRONG, TEXT, MUTED = "#257de0", "#b03a2e", "#222222", "#555555"
+PANEL_EDGE, PANEL_FILL, PANEL_TITLE = "#8c8c8c", "#f8f8f8", "#333333"   # dashed panel around each benchmark
 
 
 def kind(d, q):
@@ -80,22 +83,28 @@ for fn in ["data_proc/nus_frames.jsonl", "data_proc/maplm_frames.jsonl"]:
 
 W = 5.15                      # text width of the journal template (372 pt)
 LH = 0.118                    # line height of 7 pt text
-COLS = [0.0, 2.72, 3.52, 4.32]
+M = 0.09                      # padding between a panel border and its content
+PADT, PADB, GAPB = 0.07, 0.05, 0.08   # top and bottom padding inside a panel, gap between panels
+CW = W - 2 * M
+COLS = [M, M + 2.46, M + 3.28, M + 4.10]
 blocks = []
 for d, dn in DS:
     f, rows, score, top = pick(d)
     views = frames[f]
-    wrapped = [textwrap.wrap(r["q"]["question"], 58) for r in rows]
+    wrapped = [textwrap.wrap(r["q"]["question"], 56) for r in rows]
     n_lines = sum(len(w) for w in wrapped)
     if d == "maplm":
         img_h, gap = 0.62, 0.05
     else:
         gap = 0.03
-        img_h = (W - 5 * gap) / 6 * 9 / 16
-    bh = 0.16 + 0.12 + img_h + 0.05 + LH + LH * n_lines + (LH + 0.03 if top else 0) + 0.12
-    blocks.append((d, dn, f, rows, score, top, views, wrapped, img_h, gap, bh))
-H = sum(b[-1] for b in blocks)
+        img_h = (CW - 5 * gap) / 6 * 9 / 16
+    ph = PADT + 0.16 + 0.12 + img_h + 0.05 + LH + LH * n_lines + (LH + 0.03 if top else 0) + PADB
+    blocks.append((d, dn, f, rows, score, top, views, wrapped, img_h, gap, ph))
+H = sum(b[-1] for b in blocks) + GAPB * (len(blocks) - 1)
 fig = plt.figure(figsize=(W, H))
+# one background axes in inches for the dashed panels that group each benchmark
+bg = fig.add_axes([0, 0, 1, 1])
+bg.set_xlim(0, W), bg.set_ylim(0, H), bg.axis("off")
 y = H
 
 
@@ -103,15 +112,20 @@ def text(x, yy, s, **k):
     fig.text(x / W, yy / H, s, va="top", **k)
 
 
-for d, dn, f, rows, score, top, views, wrapped, img_h, gap, bh in blocks:
+for d, dn, f, rows, score, top, views, wrapped, img_h, gap, ph in blocks:
+    lw = 0.9 / 72
+    bg.add_patch(FancyBboxPatch((lw, y - ph + lw), W - 2 * lw, ph - 2 * lw, boxstyle="round,pad=0,rounding_size=0.07",
+                                fc=PANEL_FILL, ec=PANEL_EDGE, lw=0.9, ls=(0, (4.4, 2.8))))
+    y_next = y - ph - GAPB
+    y -= PADT
     sv, sb = score["VSR_POOL"], score["STACKC"]
-    t = fig.text(0, y / H, dn, va="top", fontweight="bold", fontsize=8, color=TEXT)
+    t = fig.text(M / W, y / H, dn, va="top", fontweight="bold", fontsize=8, color=PANEL_TITLE)
     tw = t.get_window_extent(renderer=fig.canvas.get_renderer()).width / fig.dpi
-    text(tw + 0.06, y - 0.005, f"one test frame, {sv[1]} questions: ViewLens answers {sv[0]} correctly, "
+    text(M + tw + 0.06, y - 0.005, f"one test frame, {sv[1]} questions: ViewLens answers {sv[0]} correctly, "
          f"the depth stack with the prior contrast {sb[0]}", color=MUTED)
     y -= 0.16 + 0.12
     # images in one row, cameras 16:9, BEV square
-    x = 0.0
+    x = M
     for v, p in views:
         w = img_h * (1.0 if v == "BEV" else 16 / 9)
         ax = fig.add_axes([x / W, (y - img_h) / H, w / W, img_h / H])
@@ -144,11 +158,10 @@ for d, dn, f, rows, score, top, views, wrapped, img_h, gap, bh in blocks:
             text(c, y, a if ok else a + " (wrong)", color=TEXT if ok else WRONG, style="normal" if ok else "italic")
         y -= LH * len(wl)
     if top:
-        text(0, y - 0.03, f"For the first question ViewLens relies most on the "
+        text(M, y - 0.03, f"For the first question ViewLens relies most on the "
              f"{VIEW_NAME[top[0]].lower().replace(' ', '-')} camera (framed), while the question names the {top[1]}.",
              color=MUTED, style="italic")
-        y -= LH + 0.03
-    y -= 0.12
+    y = y_next
 
 os.makedirs(OUT, exist_ok=True)
 fig.savefig(os.path.join(OUT, "fig_samples.pdf"), pad_inches=0.02, bbox_inches="tight", dpi=300)
