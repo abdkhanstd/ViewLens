@@ -1,5 +1,5 @@
 """Writes the result tables of the paper from the result summaries in code/results into the marked blocks
-(%BEGIN-AUTO:name ... %END-AUTO:name) of paper/main.tex. Blocks whose inputs are missing are left unchanged.
+(%BEGIN-AUTO:name ... %END-AUTO:name) of the paper's main.tex. Blocks whose inputs are missing are left unchanged.
 usage: python make_tables.py <results_dir> <main.tex>"""
 import json, os, re, sys
 

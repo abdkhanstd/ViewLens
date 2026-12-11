@@ -55,6 +55,7 @@ does not use. The models of the further backbones are fetched with `scripts/dl_m
    question-only control (`BLIND_T`, the same head on the text-only question states) with `cfg_blindt` in place of
    `cfg_abl`.
 4. **Paper tables and figures.** `src/make_tables.py` and `src/make_figs.py` build them from `results/`.
+   `src/sample_figure.py` draws the figure of test samples from the resized images in `data/img`.
 
 Further studies:
 
