@@ -33,7 +33,7 @@ def tab_data():
     rows = [("NuScenes-QA", "6 cameras", "30", "38160 / 2853", "5523 / 407", "11309 / 799", "149 scenes"),
             ("DriveLM", "6 cameras", "12", "88563 / 2853", "12457 / 407", "24886 / 812", "140 scenes"),
             ("MAPLM", "3 cameras + BEV", "31", "29382 / 6000", "7359 / 1500", "7373 / 1500", "1500 frames")]
-    s = ["\\begin{table}[t]", "\\caption{Benchmarks. Answer vocabulary size, questions / frames per split, and the clusters resampled in the paired bootstrap of the test set.}\\label{tab:data}",
+    s = ["\\begin{table}[!tbp]", "\\centering", "\\caption{Benchmarks. Answer vocabulary size, questions / frames per split, and the clusters resampled in the paired bootstrap of the test set.}\\label{tab:data}",
          "\\footnotesize\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
          "Benchmark & Views & Answers & Train & Val & Test & Test clusters\\\\", "\\midrule"]
     s += [" & ".join(r) + "\\\\" for r in rows]
@@ -42,10 +42,10 @@ def tab_data():
 
 
 ROWS = [("ZS", "Zero-shot score"), ("ZSGEN", "Zero-shot generation"), ("BLIND", "Text probe (no images)"),
-        ("PROBE_LIN", "Linear probe (L18)"), ("PROBE_MLP", "MLP probe (L18)"), ("PROBE_MLP_Q27", "MLP probe (L27)"),
-        ("FLAT", "Token attention (L18)"), ("FLAT_Q27", "Token attention (L27)"), ("VFR", "Per-view operators"),
+        ("PROBE_LIN", "Linear probe (L18) \\cite{alain2017understanding}"), ("PROBE_MLP", "MLP probe (L18) \\cite{alain2017understanding}"), ("PROBE_MLP_Q27", "MLP probe (L27) \\cite{alain2017understanding}"),
+        ("FLAT", "Token attention (L18) \\cite{li2023blip}"), ("FLAT_Q27", "Token attention (L27) \\cite{li2023blip}"), ("VFR", "Per-view operators \\cite{maron1997framework}"),
         ("STACK", "Depth stack"), ("STACKC", "Depth stack + prior"), ("BLIND_V", "Blank-reading head"),
-        ("BLIND_T", "Question-only head"), ("LORA", "LoRA fine-tuning"),
+        ("BLIND_T", "Question-only head"), ("LORA", "LoRA fine-tuning \\cite{hu2022lora}"),
         ("VSR_POOL", "\\textbf{ViewLens (ours)}")]
 
 
@@ -78,9 +78,9 @@ def tab_main():
     for d, _ in DS:
         frozen = [cell(d, k) for k in keys if k not in ("LORA",) and cell(d, k)]
         best[d] = (max(round(c[0], 2) for c in frozen), min(round(c[2], 2) for c in frozen if c[2] is not None), min(round(c[3], 4) for c in frozen if c[3] is not None))
-    s = ["\\begin{table}[t]",
+    s = ["\\begin{table}[!tbp]", "\\centering",
          "\\caption{Test results with the frozen Qwen2.5-VL-3B backbone. Accuracy (\\%) is the mean $\\pm$ standard deviation over five seeds, ECE (\\%) and Brier score are means. Zero-shot rows and LoRA are single runs, and the same head on the blank reading (image tokens hidden) and on the question-only prompt (no images) uses seeds 0 to 2. LoRA updates the backbone and is shown for reference. L18 and L27 give the layer that a probe or token attention reads. Bold marks the best frozen readout per column.}\\label{tab:main}",
-         "\\footnotesize\\setlength{\\tabcolsep}{1.8pt}", "\\begin{tabular}{@{}l" + "rrr" * 3 + "@{}}", "\\toprule",
+         "\\footnotesize\\setlength{\\tabcolsep}{0.45pt}", "\\begin{tabular}{@{}l" + "rrr" * 3 + "@{}}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{3}}{{c}}{{{n}}}" for _, n in DS) + "\\\\",
          "".join(f"\\cmidrule(lr){{{2 + 3 * i}-{4 + 3 * i}}}" for i in range(3)),
          "Method & " + " & ".join(["Acc & ECE & Brier"] * 3) + "\\\\", "\\midrule"]
@@ -124,7 +124,7 @@ def tab_tests():
     X = load("extra_tests.json") or {}
     if not all(T.values()):
         return None
-    s = ["\\begin{table}[t]",
+    s = ["\\begin{table}[!tbp]", "\\centering",
          "\\caption{Paired comparison of ViewLens with each baseline on the test sets: accuracy difference $\\Delta$ in points with its 95\\% cluster-bootstrap confidence interval (CI) (seed-averaged correctness, five seeds), bootstrap $p$, bootstrap $p$ after the Holm adjustment over the comparisons of each benchmark, and McNemar $p$ on seed 0. The comparisons with the same head on the blank reading and on the question-only prompt use seeds 0 to 2 of both readouts. A value marked $\\le$ is the Holm adjustment of a bootstrap $p$ at its floor of 1/2000.}\\label{tab:tests}",
          "\\footnotesize\\setlength{\\tabcolsep}{5pt}", "\\begin{tabular}{@{}lrrrrr@{}}", "\\toprule",
          "ViewLens minus & $\\Delta$ & 95\\% CI & $p$ & $p_{\\mathrm{Holm}}$ & $p_{\\mathrm{McN}}$\\\\"]
@@ -167,7 +167,7 @@ def tab_abl():
         return None
     if X and all(X.get(d, {}).get("abl") for d, _ in DS):
         return tab_abl_ci(S, X)
-    s = ["\\begin{table}[t]",
+    s = ["\\begin{table}[!tbp]", "\\centering",
          "\\caption{Ablations with the 3B backbone, one change at a time (test accuracy in \\%, mean $\\pm$ standard deviation over seeds 0 to 2, and difference $\\Delta$ to the full model in points). The last three rows remove most or all image information (input-information ablation). The first two keep the depth fusion of ViewLens and give it the blank reading, which hides the image tokens, or a prompt with the question alone, and the third is the linear probe on the question alone.}\\label{tab:abl}",
          "\\footnotesize\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{@{}l" + "rr" * 3 + "@{}}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{n}}}" for _, n in DS) + "\\\\",
@@ -192,7 +192,7 @@ def tab_abl():
 
 
 def tab_abl_ci(S, X):
-    s = ["\\begin{table}[t]",
+    s = ["\\begin{table}[!tbp]", "\\centering",
          "\\caption{Ablations with the 3B backbone, one change at a time (seeds 0 to 2). The first row gives the test accuracy (\\%) of the full model, the other rows the difference $\\Delta$ to it in points with its 95\\% cluster-bootstrap confidence interval (CI). The last three rows remove most or all image information (input-information ablation). The first two keep the depth fusion of ViewLens and give it the blank reading, which hides the image tokens, or a prompt with the question alone, and the third is the linear probe on the question alone.}\\label{tab:abl}",
          "\\footnotesize\\setlength{\\tabcolsep}{2.4pt}", "\\begin{tabular}{@{}l" + "rr" * 3 + "@{}}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{n}}}" for _, n in DS) + "\\\\",
@@ -227,7 +227,7 @@ def tab_robust():
     R_ = load("robust_summary.json")
     if not R_ or not all(t in R_ for t in ("fog", "dark", "blur", "crash1", "crash2", "foreign1")):
         return None
-    s = ["\\begin{table}[t]",
+    s = ["\\begin{table}[!tbp]", "\\centering",
          "\\caption{Test accuracy (\\%) under image corruptions at the moderate severity and under camera failures (mean over five seeds). Corruptions affect all views. In the failure settings one or two random views per frame are black, or one random view shows the same camera of another scene (wrong feed), either silently or flagged. When flagged, the readouts of the question state read the question without the failed views, ViewLens also drops their camera readings, and token attention masks their image tokens. The question reading without the failed views was not stored at layer 18, so the middle-layer probe has no flagged result. Bold marks the best readout per column and benchmark.}\\label{tab:robust}",
          "\\footnotesize\\setlength{\\tabcolsep}{2.1pt}", "\\begin{tabular}{@{}lrrrrrrrrrr@{}}", "\\toprule",
          " & & & & & \\multicolumn{2}{c}{One black} & \\multicolumn{2}{c}{Two black} & \\multicolumn{2}{c}{Wrong feed}\\\\",
@@ -291,7 +291,7 @@ def tab_7b():
         nums, depth = l.split(" of ")
         items.append(f"layers {and_list(nums.split(', '))} of {depth} for {and_list(ns)}")
     lay = items[0] if len(items) == 1 else ", ".join(items[:-1]) + ", and " + items[-1]
-    s = ["\\begin{table}[t]",
+    s = ["\\begin{table}[!tbp]", "\\centering",
          f"\\caption{{Further backbones, {names} (test accuracy in \\%, mean $\\pm$ standard deviation over seeds 0 to 2, and Brier score). ViewLens and the depth stacks read four layers at 0.56 to 0.91 of the depth of the language model ({lay}), and the MLP probe reads its middle layer. Bold marks the most accurate readout per backbone and benchmark.}}\\label{{tab:7b}}",
          "\\footnotesize\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{@{}l" + "rr" * 3 + "@{}}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{n}}}" for _, n in DS) + "\\\\",
@@ -323,7 +323,7 @@ def tab_cost():
     if not all(L.values()):
         return None
     gpu = L["nuscenes_qa"]["summary"]["gpu"].replace("NVIDIA ", "")
-    s = ["\\begin{table}[t]",
+    s = ["\\begin{table}[!tbp]", "\\centering",
          f"\\caption{{Inference cost per test frame with the 3B backbone (mean over 40 frames on one shared {gpu} GPU). Standard inference reads every question once against the cached image prefix and applies the MLP probe. ViewLens reads every question under $K{{+}}2$ masks and applies its head. Times include the image prefix pass. Memory is the peak GPU memory of the question passes on top of the model and the cache.}}\\label{{tab:cost}}",
          "\\footnotesize\\setlength{\\tabcolsep}{4pt}", "\\begin{tabular}{@{}lrrrrrrr@{}}", "\\toprule",
          " & & \\multicolumn{2}{c}{Tokens} & \\multicolumn{2}{c}{Time (s)} & \\multicolumn{2}{c}{Memory (GB)}\\\\",

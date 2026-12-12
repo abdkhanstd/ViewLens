@@ -1,0 +1,3 @@
+nuscenes_qa_STACKC           acc 57.25±0.18  ece 2.04  brier 0.4980  aurc 0.1859  params 3184927
+nuscenes_qa_VSR_POOL         acc 57.88±0.34  ece 1.95  brier 0.4977  aurc 0.1836  params 3985738
+nuscenes_qa_VSR_POOL - nuscenes_qa_STACKC: +0.63 [+0.27,+1.00] p=0.0005 mcnemar=0.1045
